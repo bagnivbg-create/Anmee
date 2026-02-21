@@ -1,0 +1,75 @@
+4import os
+import asyncio
+import logging
+from aiogram import Bot, Dispatcher, types
+from aiogram.filters import Command
+from aiogram.types import FSInputFile
+import instaloader
+
+# 1. SOZLAMALAR
+# BotFather'dan olgan tokeningizni shu yerga qo'ying
+API_TOKEN = ''
+
+# Loglarni yoqish (xatolarni ko'rish uchun)
+logging.basicConfig(level=logging.INFO)
+
+# Bot va Dispatcher obyektlarini yaratish
+bot = Bot(token=API_TOKEN)
+dp = Dispatcher()
+
+# Instaloader sozlamalari
+L = instaloader.Instaloader()
+# Eslatma: Ba'zi videolar uchun login talab qilinishi mumkin.
+# L.login('insta_login', 'insta_parol') # Agar kerak bo'lsa
+
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    await message.answer("Assalomu alaykum! Menga Instagram video linkini yuboring.")
+
+@dp.message()
+async def download_insta_video(message: types.Message):
+    url = message.text
+    
+    # Link instagramniki ekanligini tekshiramiz
+    if "instagram.com" not in url:
+        await message.answer("Iltimos, to'g'ri Instagram linkini yuboring.")
+        return
+
+    await message.answer("Video yuklanmoqda... Biroz kuting ⏳")
+
+    try:
+        # Linkdan shortcode ni ajratib olish (Masalan: p/Cj12345/ -> Cj12345)
+        shortcode = url.split("/")[-2] 
+        if "reel" in url: # Reels linklari uchun tuzatish
+             shortcode = url.split("/reel/")[1].split("/")[0]
+        elif "p" in url:
+             shortcode = url.split("/p/")[1].split("/")[0]
+
+        # Post ma'lumotlarini olish
+        post = instaloader.Post.from_shortcode(L.context, shortcode)
+
+        # Video ekanligini tekshirish
+        if post.is_video:
+            video_url = post.video_url
+            
+            # Videoni vaqtinchalik xotiraga yuklash o'rniga, to'g'ridan-to'g'ri jo'natamiz
+            # (Yoki serverga yuklab keyin jo'natish xavfsizroq)
+            
+            # Oddiy usulda videoni yuborish (URL orqali)
+            await message.reply_video(video=video_url, caption=f"📹 {post.owner_username} dan video")
+            
+        else:
+            await message.answer("Bu linkda video topilmadi. Balki bu rasmdir.")
+
+    except Exception as e:
+        await message.answer(f"Xatolik yuz berdi: {e}\nLink noto'g'ri yoki profil yopiq (private) bo'lishi mumkin.")
+
+# Botni ishga tushirish
+async def main():
+    await dp.start_polling(bot)
+
+if __name__ == '__main__':
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("Bot to'xtatildi")

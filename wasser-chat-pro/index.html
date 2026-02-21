@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasser Pro - Professional Messenger</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle" id="theme-toggle" title="Tungi/Kunduzgi rejim">
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="5" stroke-width="2"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="moon-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div id="login-screen" class="login-screen">
+        <div class="particles"></div>
+        <div class="login-container">
+            <div class="logo-animation">
+                <div class="logo-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+                <h1 class="brand-title">Wasser<span class="pro-badge">PRO</span></h1>
+                <p class="brand-tagline">Next-Gen Messaging Experience</p>
+            </div>
+            
+            <div class="login-form">
+                <div class="profile-upload-section">
+                    <div class="profile-preview-wrapper">
+                        <div class="profile-preview" id="profile-preview">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <button class="upload-trigger" id="upload-trigger" title="Rasm yuklash">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke-width="2"/>
+                                <circle cx="12" cy="13" r="4" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <input type="file" id="profile-image-input" accept="image/*" style="display: none;">
+                </div>
+
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="username-input" 
+                        placeholder="Ismingizni kiriting..."
+                        maxlength="20"
+                        autocomplete="off"
+                    />
+                    <div class="input-glow"></div>
+                </div>
+
+                <div class="phone-input-wrapper">
+                    <div class="country-selector">
+                        <select id="country-code">
+                            <option value="+998">🇺🇿 +998</option>
+                            <option value="+7">🇷🇺 +7</option>
+                            <option value="+992">🇹🇯 +992</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="flex: 1;">
+                        <input 
+                            type="tel" 
+                            id="phone-input" 
+                            placeholder="Telefon raqamingiz..."
+                            maxlength="10"
+                            autocomplete="off"
+                        />
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <button id="join-btn" class="primary-button">
+                    <span>Chatga Kirish</span>
+                    <div class="button-shine"></div>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="menu-screen hidden">
+        <div class="menu-container">
+            
+            <div class="menu-search-bar" id="open-search-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                    <path d="m21 21-4.35-4.35" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Guruh va chatlarni qidirish...</span>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-card-bg"></div>
+                <div class="profile-card-content">
+                    <div class="profile-image-large" id="menu-profile-image">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="white">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h2 id="menu-username">Foydalanuvchi</h2>
+                    <p id="menu-phone" style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;"></p>
+                    <div class="online-badge">
+                        <span class="pulse-dot"></span>
+                        Onlayn holatda
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-button" id="back-to-login" title="Tizimdan chiqish">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+
+            <div class="menu-grid">
+                <button class="menu-card" id="start-chat-btn">
+                    <div class="card-icon gradient-1">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Umumiy Chat</h3>
+                        <p>Barchaga ochiq jamoaviy xona</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button class="menu-card" id="create-chat-btn">
+                    <div class="card-icon gradient-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                            <path d="M12 8v8M8 12h8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Yangi Chat</h3>
+                        <p>Shaxsiy xonangizni yarating</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+
+                <button class="menu-card" id="settings-btn">
+                    <div class="card-icon gradient-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                            <path d="M12 1v6m0 6v10M3.51 9l5.196 3m5.196 3l5.196 3M3.51 15l5.196-3m5.196-3l5.196-3" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sozlamalar</h3>
+                        <p>Dizayn va ilova sozlamalari</p>
+                    </div>
+                    <div class="card-arrow">→</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-screen" class="menu-screen hidden">
+        <div class="menu-container search-container">
+            <div class="search-header-top">
+                <button class="back-button" id="back-from-search" title="Menyuga qaytish">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="input-group" style="flex: 1;">
+                    <input type="text" id="global-search-input" placeholder="Guruh yoki chat nomini yozing..." autocomplete="off">
+                    <div class="input-glow"></div>
+                </div>
+            </div>
+
+            <div class="search-body">
+                <div class="section-title" id="search-section-title">
+                    🔥 Ommabop Guruh Chatlar
+                </div>
+                <div id="search-results-list" class="chats-list">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-screen" class="menu-screen hidden">
+        <div class="menu-container settings-container">
+            <div class="settings-header-top">
+                <button class="back-button" id="back-from-settings" title="Menyuga qaytish">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <h2 class="settings-title">Sozlamalar</h2>
+            </div>
+
+            <div class="settings-body">
+                <div class="settings-group">
+                    <label>Ismni o'zgartirish</label>
+                    <div class="input-group">
+                        <input type="text" id="settings-username-input" placeholder="Yangi ism...">
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label>Chat foni (Background)</label>
+                    <div class="bg-selector-grid">
+                        <button class="bg-option active" data-bg="default" style="background: var(--bg-primary)"></button>
+                        <button class="bg-option" data-bg="mesh-1" style="background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%)"></button>
+                        <button class="bg-option" data-bg="mesh-2" style="background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%)"></button>
+                        <button class="bg-option" data-bg="mesh-3" style="background: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%)"></button>
+                        <button class="bg-option" data-bg="mesh-dark" style="background: linear-gradient(to right, #434343 0%, black 100%)"></button>
+                    </div>
+                </div>
+
+                <button id="save-settings-btn" class="primary-button" style="width: 100%; margin-top: 20px;">
+                    <span>Saqlash</span>
+                    <div class="button-shine"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-screen" class="chat-screen hidden">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="menu-btn" id="menu-toggle" title="Menyuni yopish">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="sidebar-brand">
+                    <span class="brand-text">Wasser</span>
+                    <span class="pro-tag">PRO</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>Chatlar</span>
+                    <button class="add-btn" id="add-chat-sidebar" title="Yangi chat">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="chats-list" class="chats-list"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>Online</span>
+                    <span class="count-badge" id="user-count">0</span>
+                </div>
+                <div id="user-list" class="users-list"></div>
+            </div>
+        </aside>
+
+        <main class="chat-main" id="chat-main-area">
+            <header class="chat-header">
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button class="header-action-btn back-to-menu-btn" id="back-to-menu-btn" title="Menyuga qaytish">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <div class="chat-header-info">
+                    <div class="chat-avatar-group">
+                        <div class="chat-avatar" id="active-chat-avatar">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 id="active-chat-name">Umumiy Chat</h3>
+                        <p class="chat-status">
+                            <span class="status-indicator"></span>
+                            <span id="typing-indicator"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-action-btn" id="search-btn" title="Qidirish">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button class="header-action-btn" id="info-btn" title="Ma'lumot">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                            <path d="M12 16v-4M12 8h.01" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div id="messages" class="messages-area"></div>
+
+            <div class="message-composer">
+                <div class="composer-tools">
+                    <button class="tool-btn" id="emoji-btn" title="Emoji qo'shish">😊</button>
+                    <button class="tool-btn" id="attach-btn" title="Fayl yuklash">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <input type="file" id="file-input" accept="image/*,video/*,audio/*,.pdf,.doc,.docx" style="display: none;">
+                </div>
+
+                <div class="composer-input-wrapper">
+                    <textarea 
+                        id="message-input" 
+                        placeholder="Xabar yozing..."
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <button id="send-btn" class="send-button">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="create-chat-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yangi Chat Yaratish</h3>
+                <button class="close-btn" id="close-create-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input 
+                    type="text" 
+                    id="chat-name-input" 
+                    placeholder="Chat nomini kiriting..."
+                    maxlength="30"
+                />
+                <button id="create-chat-confirm" class="primary-button">
+                    <span>Yaratish</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="emoji-picker" class="emoji-picker hidden">
+        <div class="emoji-grid">
+            <button class="emoji-item" data-emoji="😊">😊</button>
+            <button class="emoji-item" data-emoji="😂">😂</button>
+            <button class="emoji-item" data-emoji="❤️">❤️</button>
+            <button class="emoji-item" data-emoji="👍">👍</button>
+            <button class="emoji-item" data-emoji="🔥">🔥</button>
+            <button class="emoji-item" data-emoji="🎉">🎉</button>
+            <button class="emoji-item" data-emoji="😍">😍</button>
+            <button class="emoji-item" data-emoji="🤔">🤔</button>
+            <button class="emoji-item" data-emoji="😎">😎</button>
+            <button class="emoji-item" data-emoji="🙏">🙏</button>
+            <button class="emoji-item" data-emoji="💪">💪</button>
+            <button class="emoji-item" data-emoji="✨">✨</button>
+            <button class="emoji-item" data-emoji="🚀">🚀</button>
+            <button class="emoji-item" data-emoji="⚡">⚡</button>
+            <button class="emoji-item" data-emoji="💯">💯</button>
+            <button class="emoji-item" data-emoji="🌟">🌟</button>
+        </div>
+    </div>
+
+    <div id="user-profile-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content user-profile-content">
+            <div class="user-profile-header">
+                <button class="close-btn" id="close-profile-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="user-profile-body">
+                <div class="user-profile-avatar-large" id="modal-user-avatar">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h2 class="user-profile-name" id="modal-user-name">Foydalanuvchi</h2>
+                <div class="user-profile-status">
+                    <span class="status-dot"></span>
+                    <span id="modal-user-status">Onlayn</span>
+                </div>
+                <p class="user-profile-phone" id="modal-user-phone">+998 XX XXX XX XX</p>
+                
+                <button id="send-message-btn" class="primary-button" style="width: 100%; margin-top: 24px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-width="2"/>
+                    </svg>
+                    <span>Xabar Yuborish</span>
+                    <div class="button-shine"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
+

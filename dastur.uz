@@ -1,0 +1,10 @@
+ism = "Mirjahon"
+yosh = 25
+natija = 5 + 5
+
+chiqar "Salom dunyo!"
+chiqar ism
+chiqar yosh
+chiqar natija
+chiqar "Yig'indi:"
+chiqar 10 + 15
